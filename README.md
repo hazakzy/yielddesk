@@ -10,6 +10,8 @@ YieldDesk is a free, browser-based workbench for DeFi strategy research. Model d
 - Stress-test yields, borrowing rates, and asset values.
 - Review an eight-part due diligence checklist, record evidence, and save strategies locally.
 - Copy or download a Markdown research brief.
+- Compare current, saved and illustrative strategies side by side.
+- Export and import editable JSON backups across browsers.
 
 No account, paid API, wallet connection or execution is required. The example is illustrative, not current financial data. All calculations use simple annualized accrual projections and user inputs; they do not model liquidation or guarantee outcomes.
 
