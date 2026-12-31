@@ -4,6 +4,9 @@
 
 YieldDesk is a free, browser-based workbench for DeFi strategy research. Model deposit and borrowing positions, calculate net modeled annualized returns after fees, explore adverse scenarios, and export a shareable research brief.
 
+## Portfolio risk lab
+[Open the risk lab](https://hazakzy.github.io/yielddesk/portfolio.html). Map positions and overlapping protocol, asset, oracle, chain, issuer and exit-pool dependencies; model market/debt repricing, rate spikes and withdrawal scenarios; review simplified lending health factors, shared exit bottlenecks and costs, configurable risk budgets, conditional gross size ceilings, decision flags, common dependency pair analysis, optional Pearson correlations from aligned user-provided return history, and a copyable risk brief. Import saved strategy-model aggregates, then complete and verify risk inputs. All inputs are local; missing capacity or collateral information is flagged. This is not a live portfolio monitor, liquidation simulator, or investment recommendation.
+
 ## What you can do
 - Add multiple deposit and debt legs with your own verified inputs.
 - Account for holding period, one-time expenses, recurring costs, and financing rates.
@@ -21,4 +24,4 @@ YieldDesk is maintained as a public research tool. For protocol or liquidity res
 Report product bugs or propose improvements in [Issues](https://github.com/hazakzy/yielddesk/issues). Do not share private portfolio details, credentials or sensitive wallet data in public issues.
 
 ## Deploy
-The app is a self-contained static HTML file with no build dependencies; GitHub Pages serves the main branch. The guide and resources are separate static pages. Browser storage is local to the device.
+The app and portfolio risk lab are static HTML and JavaScript with no build dependencies; GitHub Pages serves the main branch. The guide and resources are separate static pages. Browser storage is local to the device.
