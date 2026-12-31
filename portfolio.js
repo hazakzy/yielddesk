@@ -100,3 +100,29 @@ document.querySelectorAll("[data-preset]").forEach(x=>x.addEventListener("click"
 for(const f of fields){let o=el("option","",label[f]);o.value=f;$("groupFilter").append(o);}$("groupFilter").addEventListener("change",render);
 $("calcCorr").addEventListener("click",()=>{const parent=$("corrRows");parent.replaceChildren();lastCorr=null;try{lastCorr=corrPairs($("returnCsv").value,last.b.positions);$("corrStatus").textContent=lastCorr.obs+" dates; "+lastCorr.matched+" matched positions; "+lastCorr.unmatched+" unmatched columns. Showing up to 25 pairs.";for(const p of lastCorr.pairs.slice(0,25)){let r=el("tr");cell(r,p.a+" / "+p.b);cell(r,String(p.n),"num");cell(r,p.coef===null?"Unavailable":p.coef.toFixed(2),p.coef!==null&&p.coef>=.7?"warn":"");parent.append(r);}}catch(e){$("corrStatus").textContent=e.message;}});$("clearCorr").addEventListener("click",()=>{$("returnCsv").value="";lastCorr=null;$("corrRows").replaceChildren();$("corrStatus").textContent="No history entered.";});$("returnCsv").addEventListener("input",()=>{lastCorr=null;$("corrRows").replaceChildren();$("corrStatus").textContent="History edited; calculate to refresh.";});
 drawInputs();drawPositions();populateImports();render();
+const viewTabs=Array.from(document.querySelectorAll('[data-panel]'));
+function setPanel(value,focus=false){
+  const tab=viewTabs.find(item=>item.dataset.panel===value)||viewTabs[0];
+  for(const item of viewTabs){const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;document.getElementById('panel-'+item.dataset.panel).hidden=!active;}
+  if(location.hash!=='#'+tab.dataset.panel)history.replaceState(null,'','#'+tab.dataset.panel);
+  if(focus)tab.focus();
+}
+viewTabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>setPanel(tab.dataset.panel));
+  tab.addEventListener('keydown',event=>{
+    let next=index;if(event.key==='ArrowRight')next=(index+1)%viewTabs.length;else if(event.key==='ArrowLeft')next=(index+viewTabs.length-1)%viewTabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=viewTabs.length-1;else return;
+    event.preventDefault();setPanel(viewTabs[next].dataset.panel,true);
+  });
+});
+window.addEventListener('hashchange',()=>setPanel(location.hash.slice(1)));setPanel(location.hash.slice(1));
+function markPreset(){
+  document.querySelectorAll('[data-preset]').forEach(button=>{
+    const values=presets[button.dataset.preset];const active=Object.entries(values).every(([k,v])=>Number(book.settings[k])===v);button.setAttribute('aria-pressed',String(active));
+  });
+}
+document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',markPreset));
+document.getElementById('scenarioInputs').addEventListener('input',markPreset);
+document.getElementById('scenarioInputs').addEventListener('change',markPreset);
+document.getElementById('loadExample').addEventListener('click',markPreset);
+document.getElementById('newBook').addEventListener('click',markPreset);markPreset();
+
