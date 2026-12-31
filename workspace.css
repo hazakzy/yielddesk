@@ -119,3 +119,43 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 
 @media(min-width:931px){.modeller-page .rightcol{min-width:0}.modeller-page .outcome{border-top:2px solid #436a5b}}
 .portfolio-page .analysis-view{min-width:0}.portfolio-page .muted{color:var(--muted)}.portfolio-page .warn{color:var(--amber)}.portfolio-page .neg{color:var(--red)}
+
+/* Focus pass */
+.modeller-page .compact-report .actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 9px}
+.modeller-page .compact-report .btn{flex:1;min-width:max-content}
+.modeller-page .quiet-link{font-size:12px;color:var(--muted);padding:5px 2px;text-decoration:underline;text-underline-offset:4px}
+.modeller-page .quiet-link:hover{color:var(--accent)}
+.disclosure{padding:14px 19px}.disclosure summary{font-weight:650;font-size:14px;cursor:pointer;color:var(--text)}
+.disclosure[open] summary{margin-bottom:12px}.disclosure textarea{margin-top:0}
+.modeller-page .summary{margin-bottom:16px}
+.portfolio-page .primary-metrics{margin-bottom:7px}
+.portfolio-page .metric-details{background:transparent;border:0;margin:0 0 16px}
+.portfolio-page .metric-details>summary{padding:4px 0 7px;justify-content:flex-start;gap:6px;font-size:12px;color:var(--muted);min-height:28px;font-weight:600}
+.portfolio-page .metric-details .metricgrid{margin:6px 0 0}
+.portfolio-page .scenario-detail{margin:10px 0 5px}
+.portfolio-page .scenario-detail>summary{justify-content:flex-start;gap:8px;color:var(--text)}
+.portfolio-page .scenarioBtns{margin-bottom:4px}
+.portfolio-page .scenario-detail .detailbody{padding:13px}
+.portfolio-page .scenario-detail .grid{gap:11px}
+.wallet-page .scan-panel{margin-bottom:18px}
+.wallet-page .scan-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:16px}
+.wallet-page .scan-form label{font-size:13px;color:var(--muted);font-weight:600;display:block}
+.wallet-page .scan-form input{display:block;width:100%;margin-top:5px;min-height:42px;background:var(--control);font-family:ui-monospace,monospace}
+.wallet-page .scan-form button{min-height:42px}
+.wallet-page .scan-caption{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.wallet-page .market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.wallet-page .market-card{background:var(--surface);border:1px solid var(--line);padding:17px;border-radius:var(--radius);min-width:0}
+.wallet-page .market-card h3{font-size:16px;margin:0 0 12px}
+.wallet-page .market-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0;font-size:12px;color:var(--muted)}
+.wallet-page .market-row b{color:var(--text);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.wallet-page .market-row b.critical{color:var(--red)}.wallet-page .market-row b.warning{color:var(--amber)}
+.wallet-page .market-card p{font-size:12px;line-height:1.55;color:var(--muted);margin-top:9px}
+.wallet-page .market-card .risk-state{font-size:12px;font-weight:650;color:var(--muted);margin:-6px 0 10px}
+.wallet-page .market-card .risk-state.critical{color:var(--red)}.wallet-page .market-card .risk-state.warning{color:var(--amber)}
+.wallet-page .scan-status{color:var(--muted);font-size:13px;margin:15px 0}
+.wallet-page .external-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.wallet-page .scan-note{font-size:12px;color:var(--muted);margin:12px 0;line-height:1.6}
+.wallet-page .coverage{max-width:900px}.wallet-page .coverage details{color:var(--muted);font-size:13px;line-height:1.6;margin-top:12px}.wallet-page .coverage summary{cursor:pointer;color:var(--text);font-weight:600}
+.wallet-page .coverage details p{margin:9px 0}
+@media(max-width:1050px){.wallet-page .market-grid{grid-template-columns:1fr}}
+@media(max-width:550px){.wallet-page .scan-form{grid-template-columns:1fr}.wallet-page .scan-form button{width:100%}}
